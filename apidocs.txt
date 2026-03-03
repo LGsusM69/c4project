@@ -1,0 +1,91 @@
+Connect Four Web Service
+Note that this Web service is only for educational use at UTEP.
+
+A simple API to play the Connect Four game. The API consists of three URLs: info, new and play.
+
+Info
+Provide information about the service, including the dimension of the grid and the computer move strategies.
+
+Request URL
+https://www.cs.utep.edu/cheon/cs3360/project/c4/info/
+
+Response
+Service information encoded in JSON
+JSON fields in response body:
+Field	Type	Description
+width	Integer	Number of columns of the grid
+height	Integer	Number of rows of the grid
+strategies	Array	Supported computer move strategies
+
+Example: try it here or see sample client code: [Dart] [Java] [PHP]
+{"width": 7,
+ "height": 6,
+ "strategies": ["Smart","Random"]}
+New
+Create a new game to play against the specified computer strategy.
+
+Request URL
+https://www.cs.utep.edu/cheon/cs3360/project/c4/new/?strategy=s
+Required request parameters:
+Name	Type	Description
+strategy	String	Computer move strategy, e.g., Smart
+
+Response
+Unique Id of the newly created game, or an error message.
+JSON fields in response body:
+Field	Type	Description
+response	Boolean	True if the request is accepted; false otherwise
+pid	String	Unique ID of the newly created game
+reason	String	Error message
+
+Examples: try it here or see sample client code: [Dart] [Java] [PHP]
+{"response": true, "pid": "57cdc4815e1e5"}
+
+{"response": false, "reason": "Strategy not specified"}
+
+{"response": false, "reason": "Unknown strategy"}
+Play
+Make a move by dropping a disc in a slot.
+
+Request URL
+https://www.cs.utep.edu/cheon/cs3360/project/c4/play/?pid=p&move=x
+Required request parameters:
+Name	Type	Description
+pid	String	Id of the game (provided by the new API)
+move	Integer	0-based column (slot) index
+
+Response
+Acknowledgement of the player's move along with the computer's move, or an error message.
+JSON fields in response body:
+Field	Type	Description
+response	Boolean	True if the request is accepted; false otherwise
+ack_move	Object	Acknowledgement and the outcome of the requested move of the player
+move	Object	Computer's move if the player's move is not a win or draw move
+
+Both the ack_move and move have the following fields:
+Field	Type	Description
+slot	Integer	0-based index of the slot in which a disc is dropped
+isWin	Boolean	True if this move is a winning move; false otherwise
+isDraw	Boolean	True if this move is a draw move (fills the last place); false otherwise
+win	Array	Indices of the winning row [x1,y1,x2,y2,...,xn,yn] if this move is a winning move, where x's and y's are 0-based column and row indices of places, e.g., [0,5,1,5,2,5,3,5]
+
+Examples: try it here or see sample client code: [Dart] [Java] [PHP]
+{"response": true,
+ "ack_move": {
+   "slot": 3,
+   "isWin": false,   // winning move?
+   "isDraw": false,  // draw?
+   "row": []},       // winning row if isWin is true
+ "move": {
+   "slot": 4,
+   "isWin": false,
+   "isDraw": false,
+   "row": []}}
+
+{"response": false, "reason": "Pid not specified"}
+
+{"response": false, "reason": "Move not specified"}
+
+{"response": false, "reason": "Unknown pid"}
+
+{"response": false, "reason": "Invalid slot, 10"}

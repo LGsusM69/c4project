@@ -1,0 +1,438 @@
+﻿Project 1: Web Scripting with PHP
+
+Overview
+
+
+The goal of this project is to gain an understanding of web scripting
+languages and to acquire hands-on experience by creating a lightweight
+web service in PHP [1].
+
+The goal of this project is to gain an understanding of web scripting
+languages and to acquire hands-on experience by creating a lightweight
+web service in PHP [1].
+
+
+
+You will develop a PHP-based web service that allows clients to play a
+variation of the Connect Four game. This version includes
+vertical and horizontal wraparound (toroidal
+topology).
+
+You will develop a PHP-based web service that allows clients to play a
+variation of the Connect Four game. This version includes
+vertical and horizontal wraparound (toroidal
+topology).
+
+
+Game Description
+
+
+Connect Four is a two-player strategy game played on a 6x7 grid.
+Players take turns dropping tokens into columns, attempting to connect
+four tokens vertically, horizontally, or diagonally.
+
+
+Connect Four is a two-player strategy game played on a 6x7 grid.
+Players take turns dropping tokens into columns, attempting to connect
+four tokens vertically, horizontally, or diagonally.
+
+
+
+In this project's variation:
+
+
+
+  he board wraps horizontally and vertically.
+  Diagonal wraparound is not required.
+  The game is played between a human client and the server.
+
+
+Requirements
+
+The PHP web service will implement the logic, data, and processes for
+playing Connect Four games but will not include any graphical user
+interface (GUI). Your implementation must meet the following
+requirements.
+
+
+  R1. The web service must work with the provided Java client
+      (see Appendix)
+
+
+  The board wraps horizontally and vertically
+  Diagonal wraparound is not required.
+  The game is played between a human client and the server.
+
+
+Requirements
+
+The PHP web service will implement the logic, data, and processes for
+playing Connect Four games but will not include any graphical user
+interface (GUI). Your implementation must meet the following
+requirements.
+
+
+  R1. The web service must work with the provided Java client
+      (see Appendix).
+
+  R2. The web service must support multiple clients simultaneously.
+
+  R3. The board has 6 rows and 7 columns with toroidal topology
+      (horizontal and vertical wraparound).
+      (horizontal and vertical wraparound).
+
+  R4. Columns are identified using 0-based indices.
+
+  R5. The service must provide at least two computer strategies:
+      Smartstrategy should at minimum detect opportunities
+      to win or prevent a loss. Implement these
+      strategies using the Strategy design pattern
+
+
+  R6. The service must correctly determine win, loss, or draw.
+
+
+
+Web Service APIs
+
+
+The service is stateless and implemented using RESTful
+endpoints. Input is provided via HTTP query strings, and output is
+returned in JSON
+format [3]. Refer to the
+API documentation
+for detailed input and output specifications.
+In the descriptions below,
+ denotes the base URL of your deployed
+Connect Four web service.
+
+The service is stateless and implemented using RESTful
+endpoints. Input is provided via HTTP query strings, and output is
+returned in JSON
+format . Refer to the API documentation
+for detailed input and output specifications.
+In the descriptions below, denotes the base URL of your deployed
+Connect Four web service.
+
+
+1. Game Information
+
+
+http:///info
+
+
+Provides game information, including board size and available
+computer strategies.
+
+
+
+http:///info
+
+
+Provides game information, including board size and available
+computer strategies.
+
+
+{"width":7,"height":6,"strategies":["Smart","Random"]}
+
+
+
+2. New Game
+
+
+http:///new?strategy=s
+
+http:///new?strategy=s
+
+
+Creates a new game using the specified computer strategy.
+
+
+
+{"response":true,"pid":"57cdc4815e1e5"}
+
+
+
+Error examples:
+
+
+
+{"response": false, "reason": "Strategy not specified"}
+{"response": false, "reason": "Unknown strategy"}
+
+
+
+3. Play Move
+
+
+http:///play?pid=p&move=x
+
+http:///play?pid=p&move=x
+
+
+Plays a move by dropping a token in the specified column
+(x) for the specified game (p).
+(x) for the specified game (p).
+
+
+
+{
+  "response": true,
+  "ack_move": {       // client move
+    "slot": 3,
+    "isWin": false,   // winning move?
+    "isDraw": false,  // draw?
+    "row": []         // winning row if isWin is true
+  },
+  "move": {           // server move
+    "slot": 4,
+    "isWin": false,
+    "isDraw": false,
+    "row": []
+  }
+}
+
+
+
+Game Workflow
+
+Your web service should support the implementation of a Connect
+Four client application by providing APIs for the following steps.
+Four client application by providing APIs for the following steps.
+
+
+Fetch service information: Visit
+    http:///info to retrieve game details
+    such as board size and available strategies.
+Start a new game: Visit
+     http:///new?strategy=s to create a
+     new game using the specified computer strategy.
+Play the game: Repeatedly visit
+     http:///play?pid=p&move=x
+     to submit player moves and receive responses from the server.
+     A typical game loop in pseudocode is shown below:
+
+Fetch service information: Visit
+    http:///info to retrieve game details
+    such as board size and available strategies.
+Start a new game: Visit
+     http:///new?strategy=s to create a
+     new game using the specified computer strategy.
+Play the game: Repeatedly visit
+     http:///play?pid=p&move=x
+     to submit player moves and receive responses from the server.
+     A typical game loop in pseudocode is shown below:
+
+while (true) {
+  play move
+  if (player or computer wins, or the game is a draw) break;
+}
+
+
+
+
+
+
+
+Testing and Deployment
+
+
+  Your service must run correctly on the class web server.
+  Ensure compatibility with the server's PHP version.
+
+  Your service must run correctly on the class web server.
+  Ensure compatibility with the server's PHP version.
+
+
+Submission
+
+
+  
+    Submit a single ZIP file via Blackboard.
+    
+      The ZIP must contain a directory named
+          YourFirstNameLastName, including all source code
+	  files.
+      Include a signed contribution form if working in pairs
+          [contribution-form.docx].
+      
+    
+  
+  Deploy your web service to your class web account.
+
+  
+    Submit a single ZIP file via Blackboard.
+    
+      The ZIP must contain a directory named
+          YourFirstNameLastName, including all source code
+	  files.
+      Include a signed contribution form if working in pairs
+          [contribution-form.docx].
+      
+    
+  
+  Deploy your web service to your class web account.
+
+
+Demo
+
+
+Demo
+
+
+You must demo your program to the course staff.
+
+
+
+Grading
+
+
+
+Grading will emphasize:
+
+
+
+  Correctness and robustness
+  Code design and organization
+  Clear documentation and readable formatting
+
+
+
+  Correctness and robustness
+  Code design and organization
+  Clear documentation and readable formatting
+
+
+References
+
+
+  
+    [1] Rasmus Lerdorf and Kevin Tatroe, Programming PHP,
+    3rd edition, O'Reilly, 2013. Ebook through UTEP library.
+  
+  
+    [1] Rasmus Lerdorf and Kevin Tatroe, Programming PHP,
+    3rd edition, O'Reilly, 2013. Ebook through UTEP library.
+  
+
+  
+    [2] Junade Ali, Mastering PHP Design Patterns, Packt
+    Publishing, 2016. Ebook through UTEP library.
+  
+    [2] Junade Ali, Mastering PHP Design Patterns, Packt
+    Publishing, 2016. Ebook through UTEP library.
+  
+
+  
+    [3] Ben Smith, Beginning JSON, Apress, 2015. Ebook through
+    UTEP library.
+  
+
+    [3] Ben Smith, Beginning JSON, Apress, 2015. Ebook through
+    UTEP library.
+  
+
+
+Appendix
+
+
+You may try a sample (or reference) solution at:
+
+https://www.cs.utep.edu/cheon/cs3360/project/c4/.
+
+
+
+There is a Java desktop client (94KB; a runnable jar file compiled
+with Java 21) that you can use to test the functionality of your web
+service interactively (see Figure 1):
+[c4Client.jar].
+
+
+
+  
+  
+    Figure 1. Sample screen of c4Client.
+  
+
+
+
+There is also a test script that you can use to test your web service:
+[torture-php.txt].
+
+
+
+Execute it on your PHP web server (see a further instruction below) or
+use the Web Interface available
+[here]; use VPN outside the UTEP domain.
+
+
+
+To run the provided test script, you need to enable OpenSSL in your PHP
+server.
+You may try a sample (or reference) solution at:
+
+https://www.cs.utep.edu/cheon/cs3360/project/c4/.
+
+
+
+There is a Java desktop client (94KB; a runnable jar file compiled
+with Java 21) that you can use to test the functionality of your web
+service interactively (see Figure 1):
+[c4Client.jar].
+
+
+
+  
+  
+    Figure 1. Sample screen of c4Client.
+  
+
+
+
+There is also a test script that you can use to test your web service:
+[torture-php.txt].
+
+
+
+Execute it on your PHP web server (see a further instruction below) or
+use the Web Interface available
+[here]; use VPN outside the UTEP domain.
+
+
+
+To run the provided test script, you need to enable OpenSSL in your PHP
+server.
+
+
+Navigate to your PHP installation directory.
+Navigate to your PHP installation directory.
+
+Copy the file php.ini-development and rename it to
+  php.ini.
+  php.ini.
+
+Open the php.ini file in a text editor to locate and
+  uncomment the extension=openssl line by removing the
+  ;, so it appears as:
+  extension=openssl.
+
+Additionally, set the extension_dir to the appropriate
+  directory if your PHP installation directory isn't
+  C:\php. For example:
+  extension_dir="C:\Software\phpx64\ext"
+2. Copy the file php.ini-development and rename it to php.ini.
+3. Open the php.ini file in a text editor to locate and uncomment the extension=openssl line by removing the ;, so it appears as: extension=openssl.
+4. Additionally, set the extension_dir to the appropriate directory if your PHP installation directory isn't C:\php. For example: extension_dir="C:\Software\phpx64\ext"
+
+
+
+- Use a FTPS (FTP-TLS/SSL) client such as WinSCP, FileZilla and Cyberduck.
+- Server: cssrvlab01.utep.edu
+- Port: 21
+- Login: Miners credentials
+- Change directory to /Classes/cs3360Cheon/
+
+CS 3360 - Programming Language Concepts
+Course materials for enrolled students only. Redistribution or reuse without permission is prohibited.
+
+
